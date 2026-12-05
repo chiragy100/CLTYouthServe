@@ -201,13 +201,13 @@ function openModal(id) {
         <div class="modal-section modal-section-no-border">
             <h3>Contact & Location</h3>
             <p>📍 ${opp.address}</p>
-            <p>✉️ <a href="mailto:${opp.contactInfo}">${opp.contactInfo}</a></p>
+            <p>✉️ Send Email/Phone: <a href="mailto:${opp.contactInfo}"> ${opp.contactInfo}</a></p>
         </div>
         <div class="modal-footer">
             <a href="${opp.isOpen ? opp.link : '#'}" target="_blank" rel="noopener" class="modal-apply-btn ${applyDisabledClass}">
                 ${applyLabel}
             </a>
-            <p class="modal-timestamp">Last Updated: August 2026</p>
+            <p class="modal-timestamp">Last Updated: December 2026</p>
         </div>
     `;
     modal.classList.add('active');

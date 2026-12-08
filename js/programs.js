@@ -1,4 +1,5 @@
 export const opportunitiesData = [
+//APPROVED    
     {
         id: 1,
         name: "Matthews Help Center",
@@ -26,6 +27,7 @@ export const opportunitiesData = [
             "Maintain the organization's grounds"
         ]
     },
+//APPROVED
     {
         id: 2,
         name: "Indian Trail Parks & Rec",
@@ -139,6 +141,7 @@ export const opportunitiesData = [
             "Connect through brief friendly conversations"
         ]
     },
+//APPROVED
     {
         id: 6,
         name: "Union County Library",

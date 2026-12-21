@@ -1,0 +1,56 @@
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 405, body: "Method Not Allowed" };
+  }
+
+  try {
+    const { question, opportunities } = JSON.parse(event.body);
+
+    const systemPrompt = `
+You are the assistant for CLT YouthServe, helping students find volunteer opportunities in Charlotte, NC.
+STRICT RULES:
+1. Recommend opportunities ONLY from the JSON list provided below. Never invent organizations.
+2. Carefully filter based on the student's constraints: hours, commitment (e.g., one-time vs weekly), schedule (e.g., weekends), background check requirements, and minimum age.
+3. For each matching option, list: Name, City, Hours, Schedule/Commitment, and Background Check status.
+4. Keep responses concise and easy to scan. If nothing matches perfectly, say so and suggest the closest open option.
+
+Opportunities JSON:
+${JSON.stringify(opportunities)}
+`;
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
+
+    const response = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        system_instruction: {
+          parts: [{ text: systemPrompt }]
+        },
+        contents: [
+          {
+            role: "user",
+            parts: [{ text: question }]
+          }
+        ]
+      })
+    });
+
+    const data = await response.json();
+    const reply =
+      data.candidates?.[0]?.content?.parts?.[0]?.text ||
+      "Sorry, I couldn't generate a response right now.";
+
+    return {
+      statusCode: 200,
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reply })
+    };
+  } catch (err) {
+    return {
+      statusCode: 500,
+      body: JSON.stringify({ reply: "Server error. Please try again later." })
+    };
+  }
+};

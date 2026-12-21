@@ -96,9 +96,36 @@
         <div id="modal-body"></div>
       </div>
     </div>
+  <!-- Floating Chat Button -->
+    <button id="chat-toggle" type="button" aria-label="Open Opportunity Assistant">
+      Ask AI Assistant
+    </button>
+
+    <!-- Mini Popup Chat -->
+    <div id="chat-popup" class="hidden">
+      <div class="chat-header">
+        <span>Opportunity Helper</span>
+        <button id="chat-close" type="button" aria-label="Close chat">&times;</button>
+      </div>
+      <div id="chat-messages">
+        <div class="msg bot">
+          Hi! Tell me what you're looking for (e.g., "weekend options for 2 hours with no background check").
+        </div>
+      </div>
+      <form id="chat-form">
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask about hours, age, location..."
+          required
+        />
+        <button type="submit">Send</button>
+      </form>
+    </div>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script type="module" src="js/source.js"></script>
     <script type="module" src="js/opportunities.js"></script>
+    <script type="module" src="js/chatbot.js"></script>
   </body>
 </html>

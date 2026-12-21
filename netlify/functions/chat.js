@@ -6,6 +6,17 @@ exports.handler = async (event) => {
   try {
     const { question, opportunities } = JSON.parse(event.body);
 
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reply: "API Error: GEMINI_API_KEY is missing in Netlify environment variables."
+        })
+      };
+    }
+
     const systemPrompt = `
 You are the assistant for CLT YouthServe, helping students find volunteer opportunities in Charlotte, NC.
 STRICT RULES:
@@ -18,7 +29,6 @@ Opportunities JSON:
 ${JSON.stringify(opportunities)}
 `;
 
-    const apiKey = process.env.GEMINI_API_KEY;
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${apiKey}`;
 
     const response = await fetch(url, {
@@ -38,6 +48,17 @@ ${JSON.stringify(opportunities)}
     });
 
     const data = await response.json();
+
+    if (!response.ok) {
+      return {
+        statusCode: 200,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          reply: `API Error (${response.status}): ${data.error?.message || JSON.stringify(data)}`
+        })
+      };
+    }
+
     const reply =
       data.candidates?.[0]?.content?.parts?.[0]?.text ||
       "Sorry, I couldn't generate a response right now.";
@@ -50,7 +71,8 @@ ${JSON.stringify(opportunities)}
   } catch (err) {
     return {
       statusCode: 500,
-      body: JSON.stringify({ reply: "Server error. Please try again later." })
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ reply: `Server error: ${err.message}` })
     };
   }
 };

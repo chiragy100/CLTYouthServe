@@ -96,30 +96,54 @@
         <div id="modal-body"></div>
       </div>
     </div>
-  <!-- Floating Chat Button -->
-    <button id="chat-toggle" type="button" aria-label="Open Opportunity Assistant">
-      Ask AI Assistant
+<!-- Floating Chat Button -->
+    <button id="chat-toggle" type="button" aria-label="Open ServeBot Assistant">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3l1.9 5.8a2 2 0 0 0 1.3 1.3L21 12l-5.8 1.9a2 2 0 0 0-1.3 1.3L12 21l-1.9-5.8a2 2 0 0 0-1.3-1.3L3 12l5.8-1.9a2 2 0 0 0 1.3-1.3L12 3z"/>
+      </svg>
+      <span>Ask ServeBot</span>
     </button>
 
     <!-- Mini Popup Chat -->
-    <div id="chat-popup" class="hidden">
+    <div id="chat-popup" class="hidden" role="dialog" aria-label="ServeBot Volunteer Assistant">
       <div class="chat-header">
-        <span>Opportunity Helper</span>
+        <div class="chat-header-info">
+          <div class="chat-avatar" aria-hidden="true">S</div>
+          <div>
+            <div class="chat-title">ServeBot</div>
+            <div class="chat-subtitle">
+              <span class="status-dot"></span> Online • CLT Volunteer AI
+            </div>
+          </div>
+        </div>
         <button id="chat-close" type="button" aria-label="Close chat">&times;</button>
       </div>
+
       <div id="chat-messages">
         <div class="msg bot">
-          Hi! Tell me what you're looking for (e.g., "weekend options for 2 hours with no background check").
+          Hey! I'm <strong>ServeBot</strong>. Tell me what kind of volunteer role fits your schedule, or tap a quick filter below.
+        </div>
+        <div class="chat-chips" id="chat-chips">
+          <button type="button" class="chip" data-query="Weekend opportunities for 2 hours with no background check">Weekend • No BG Check</button>
+          <button type="button" class="chip" data-query="One-time or flexible opportunities for NHS hours">One-time / Flexible</button>
+          <button type="button" class="chip" data-query="Opportunities in Matthews or Indian Trail">Matthews &amp; Indian Trail</button>
         </div>
       </div>
+
       <form id="chat-form">
         <input
           id="chat-input"
           type="text"
           placeholder="Ask about hours, age, location..."
+          autocomplete="off"
           required
         />
-        <button type="submit">Send</button>
+        <button type="submit" aria-label="Send message">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
       </form>
     </div>
 

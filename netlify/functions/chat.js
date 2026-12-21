@@ -30,32 +30,37 @@ ${JSON.stringify(opportunities)}
 `;
 
     const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${apiKey}`;
-
-    const response = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        system_instruction: {
-          parts: [{ text: systemPrompt }]
-        },
-        contents: [
-          {
-            role: "user",
-            parts: [{ text: question }]
-          }
-        ]
-      })
+    const payload = JSON.stringify({
+      system_instruction: { parts: [{ text: systemPrompt }] },
+      contents: [{ role: "user", parts: [{ text: question }] }]
     });
 
-    const data = await response.json();
+    let response;
+    let data;
+
+    // Try up to 2 times if the model returns a temporary 503 overload
+    for (let attempt = 0; attempt < 2; attempt++) {
+      response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: payload
+      });
+      data = await response.json();
+
+      if (response.status !== 503) break;
+      await new Promise((r) => setTimeout(r, 1200)); // Wait 1.2s before retry
+    }
 
     if (!response.ok) {
+      const friendlyMsg =
+        response.status === 503
+          ? "The AI helper is a bit busy right now—please try your question again in a few seconds!"
+          : "Sorry, something went wrong. Please try again in a moment.";
+
       return {
         statusCode: 200,
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          reply: `API Error (${response.status}): ${data.error?.message || JSON.stringify(data)}`
-        })
+        body: JSON.stringify({ reply: friendlyMsg })
       };
     }
 
@@ -72,7 +77,7 @@ ${JSON.stringify(opportunities)}
     return {
       statusCode: 500,
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ reply: `Server error: ${err.message}` })
+      body: JSON.stringify({ reply: "Server error. Please try again later." })
     };
   }
 };

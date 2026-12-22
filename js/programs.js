@@ -161,7 +161,7 @@ export const opportunitiesData = [
         website: "uclnc.org",
         bgCheck: "Yes (For adults assisting in youth areas; all applicants need a UCL card & 2 references)",
         training: "Yes (Alpha-numeric sorting test required)",
-        schedule: "Scheduled by Branch Manager (typically 2-hour shifts, min. 1/month; flex scheduling unlocks after 3 months; 14–21 business days application review",
+        schedule: "Scheduled by Branch Manager (typically 2-hour shifts, min. 1/month; flex scheduling unlocks after 3 months; 14–21 business days application review)",
         mission: "Supporting Union County Library's mission to inspire residents to explore, create, and learn by maintaining welcoming, well-organized branches in Monroe and Marshville.",
         responsibilities: [
             "Sort and shelve books and media accurately using library alpha-numeric cataloging",

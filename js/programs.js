@@ -1,5 +1,5 @@
 export const opportunitiesData = [
-//APPROVED    
+//APPROVED and VERIFIED
     {
         id: 1,
         name: "Matthews Help Center",
@@ -27,7 +27,7 @@ export const opportunitiesData = [
             "Maintain the organization's grounds"
         ]
     },
-//APPROVED
+//APPROVED and VERIFIED
     {
         id: 2,
         name: "Indian Trail Parks & Rec",
@@ -56,6 +56,7 @@ export const opportunitiesData = [
             "Help clean up venues"
         ]
     },
+//VERIFIED WAITING APPROVAL
     {
         id: 3,
         name: "Hope for Harvest",
@@ -84,6 +85,7 @@ export const opportunitiesData = [
             "Assist with receptionist and administrative office tasks"
         ]
     },
+//VERIFIED WAITING APPROVAL
     {
         id: 4,
         name: "Union County Animal Services",
@@ -141,7 +143,7 @@ export const opportunitiesData = [
             "Connect through brief friendly conversations"
         ]
     },
-//APPROVED
+//APPROVED and VERIFIED
     {
         id: 6,
         name: "Union County Library",
@@ -170,6 +172,7 @@ export const opportunitiesData = [
             "Support daily library operations across public service areas"
         ]
     },
+//APPROVED and VERIFIED
     {
         id: 7,
         name: "Teal Diva",
@@ -198,6 +201,7 @@ export const opportunitiesData = [
             "Write and send uplifting 'Hope Notes' encouragement cards to survivors in treatment"
         ]
     },
+//APPROVED and VERIFIED
     {
         id: 8,
         name: "Greater Matthews Habitat for Humanity",
@@ -226,6 +230,7 @@ export const opportunitiesData = [
             "Assist staff with front-office administrative tasks and event support"
         ]
     },
+//VERIFIED WAITING APPROVAL
     {
         id: 9,
         name: "Common Heart",
@@ -254,6 +259,7 @@ export const opportunitiesData = [
             "Deliver monthly food boxes to homebound neighbors or assist with phone/resource support"
         ]
     },
+//APPROVED and VERIFIED
     {
         id: 10,
         name: "Bright Blessings",
@@ -282,6 +288,7 @@ export const opportunitiesData = [
             "Facilitate birthday celebrations at local homeless shelters"
         ]
     },
+//VERIFIED WAITING APPROVAL
     {
         id: 11,
         name: "Heart For Monroe",
